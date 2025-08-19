@@ -1,0 +1,332 @@
+@import url('https://fonts.googleapis.com/css2?family=Rubik:wght@300..900&display=swap');
+
+body {
+    margin: 0;
+    font-family: 'Rubik', sans-serif;
+    font-weight: 500;
+    font-size: 20px;
+}
+
+#drop-area {
+    border: 2px dashed #ccc;
+    border-radius: 10px;
+    padding-top: 40px;
+    text-align: center;
+    font-weight: 400;
+    color: #666;
+    transition: background 0.3s, border-color 0.3s;
+}
+
+#drop-area #file-select {
+    font-family: 'Rubik', sans-serif;
+    font-weight: 400;
+    font-size: 20px;
+    color: #fff;
+    border-radius: 30px;
+    border: none;
+    background: #636363;
+    padding: 15px 30px;
+}
+
+#drop-area #file-select:disabled {
+    cursor: default;
+}
+
+#drop-area #file-select:enabled {
+    font-family: 'Rubik', sans-serif;
+    font-weight: 400;
+    font-size: 20px;
+    color: #fff;
+    border-radius: 30px;
+    border: none;
+    background: #2E7F8A;
+    padding: 15px 30px;
+    transition: all 500ms ease;
+
+    transform-origin: center center;
+    backface-visibility: hidden;
+    will-change: transform;
+
+    -webkit-font-smoothing: antialiased;
+}
+
+#drop-area #file-select:enabled:hover {
+    background: #0BA4BC;
+    transform: scale(1.05);
+}
+
+#drop-area.highlight {
+    border-color: #6c6;
+    background: #f8fff8;
+    color: #333;
+}
+#drop-area button {
+    padding: 8px 16px;
+    cursor: pointer;
+    margin: 20px;
+}
+#file-input {
+    display: none; /* скрытый input */
+}
+
+#user-file {
+    display: flex;
+    justify-content: center;
+    padding-top: 20px; /* Добавим отступ сверху для красоты */
+}
+
+.slider {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    margin: 50px 0;
+}
+
+.slider #volume-slider {
+    -webkit-appearance: none;   /* убираем дефолтный стиль в Webkit-браузерах */
+    width: 100%;                /* займет всю ширину контейнера */
+    max-width: 400px;           /* но не больше */
+    height: 8px;                /* толщина дорожки */
+    background: transparent;    /* фон будет у трека */
+    cursor: pointer;
+    margin: 20px 0;
+}
+
+.slider #volume-slider {
+    -webkit-appearance: none;
+    width: 100%;
+    max-width: 300px;
+    height: 6px;
+    background: #ddd;
+    border-radius: 3px;
+    outline: none;
+    cursor: pointer;
+}
+
+/* Ползунок в Chrome/Safari */
+.slider #volume-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 24px;
+    height: 24px;
+    background: #ffffff;
+    border: 2px solid #4caf50;
+    border-radius: 50%;
+    margin-top: -4px;            /* центрируем по высоте трека */
+    box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+}
+
+/* Ползунок и трек в Firefox */
+.slider #volume-slider::-moz-range-track {
+    height: 6px;
+    background: #ddd;
+    border-radius: 3px;
+}
+.slider #volume-slider::-moz-range-thumb {
+    width: 14px;
+    height: 14px;
+    background: #4caf50;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+    cursor: pointer;
+}
+
+.slider .info {
+    font-weight: 300;
+    font-size: 14px;
+    color: #636363;
+    width: 500px;
+    text-align: center;
+}
+
+.btn {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    margin: 50px 0;
+}
+
+.btn #upload-button {
+    font-family: 'Rubik', sans-serif;
+    font-weight: 400;
+    font-size: 20px;
+    color: #fff;
+    border-radius: 30px;
+    border: none;
+    background: #636363;
+    padding: 15px 30px;
+}
+
+.btn #upload-button:disabled {
+    cursor: default;
+}
+.btn #upload-button:enabled {
+    font-family: 'Rubik', sans-serif;
+    font-weight: 400;
+    font-size: 20px;
+    color: #fff;
+    border-radius: 30px;
+    border: none;
+    background: #2E7F8A;
+    padding: 15px 30px;
+    transition: all 500ms ease;
+    cursor: pointer;
+
+    transform-origin: center center;
+    backface-visibility: hidden;
+    will-change: transform;
+
+    -webkit-font-smoothing: antialiased;
+}
+
+.btn #upload-button:enabled:hover {
+    background: #0BA4BC;
+    transform: scale(1.05);
+}
+
+#progress-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;        /* по горизонтали */
+    justify-content: center;    /* по вертикали внутри контейнера */
+    width: 600px;
+    margin: 0 auto;             /* центр страницы */
+    padding: 1em;
+    background: #fafafa;        /* чуть фончика для контраста */
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+/* Сбрасываем дефолтный вид и добавляем скругления */
+#progress-bar {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 18px;
+    border: none;
+    border-radius: 9px;
+    overflow: hidden;
+}
+
+/* Фон дорожки */
+#progress-bar::-webkit-progress-bar {
+    background-color: #e0e0e0;
+}
+
+/* Заполненная часть */
+#progress-bar::-webkit-progress-value {
+    background-color: #007bff;
+}
+
+/* Для Firefox */
+#progress-bar::-moz-range-track {
+    background-color: #e0e0e0;
+    border-radius: 9px;
+}
+#progress-bar::-moz-range-progress {
+    background-color: #007bff;
+    border-radius: 9px;
+}
+
+/* Текст под прогресс-баром */
+#status-text {
+    text-align: center;
+    font-size: 0.95rem;
+    color: #333;
+    margin-top: 0.5em;
+    line-height: 1.4;           /* две строки с нормальным интервалом */
+}
+
+/* Если будете использовать абзацы внутри #status-text */
+#status-text p {
+    margin: 0.2em 0;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.results-container {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+}
+
+/* Главный flex-контейнер для результата */
+.file-preview-flex {
+    display: flex;
+    width: fit-content;
+    align-items: center;
+    padding: 12px;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    text-decoration: none;
+    color: inherit;
+    transition: background-color 0.2s ease-in-out;
+    max-width: 100%; /* Чтобы не выходить за пределы родителя */
+    margin: 10px auto;
+}
+
+.file-preview-flex {
+    cursor: default;
+}
+
+.file-preview-flex[href] {
+    cursor: pointer;
+}
+
+.file-preview-flex[href]:hover {
+    background-color: #f5f5f5;
+}
+
+/* Иконка слева */
+.file-icon {
+    width: 40px;
+    height: 40px;
+    margin-right: 16px;
+    flex-shrink: 0;
+}
+
+/* Контейнер для текста справа */
+.file-details {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+    font-size: 14px;
+    font-weight: 400;
+}
+
+/* Название файла */
+.file-name {
+    font-weight: 500;
+    font-size: 20px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Нижняя строка: контейнер для размера и статуса */
+.file-meta {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap; /* Позволяет переносить на новую строку на маленьких экранах */
+    font-size: 14px;
+    color: #333;
+    font-weight: 400;
+}
+
+.file-size {
+    font-weight: 500;
+}
+
+/* Текст статуса */
+.file-status-text {
+    /* Отступ между размером и текстом */
+    margin-left: 8px;
+    color: #555;
+}

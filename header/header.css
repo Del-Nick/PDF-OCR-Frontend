@@ -1,0 +1,38 @@
+header {
+    display: flex;
+    align-items: center;
+    background: #020C0D;
+    padding: 20px 0;
+}
+
+header .logo {
+    margin: 0 20px;
+}
+
+header a {
+    text-decoration: none;
+    color: #fff;
+}
+
+header nav {
+    margin-left: auto;
+    margin-right: 20px;
+}
+
+header nav ul {
+    display: flex;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    gap: 50px;
+    justify-content: flex-end;
+}
+
+header nav ul li a {
+    color: #fff;
+    text-decoration: none;
+}
+
+.hidden {
+    display: none;
+}
